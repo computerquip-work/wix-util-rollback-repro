@@ -1,6 +1,6 @@
 #Requires -RunAsAdministrator
 param(
-    [string]$Wix = '.\.tools\wix.exe',
+    [string]$Wix = 'wix',
     [string]$Util = 'WixToolset.Util.wixext/7.0.1'
 )
 

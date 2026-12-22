@@ -19,13 +19,15 @@ change the uninstall actions already in the installed MSI.
 ## Run it
 
 Open an elevated PowerShell in this directory on an English-language x64
-Windows test machine with the .NET 8 SDK installed.
+Windows test machine with WiX 7.0.1 on `PATH`. If you need to install WiX,
+run `dotnet tool install --global wix --version 7.0.1` with the .NET 8 SDK.
 
 ```powershell
-dotnet tool install --tool-path ./.tools wix --version 7.0.1
-./.tools/wix.exe --acceptEula wix7 extension add WixToolset.Util.wixext/7.0.1
+wix --acceptEula wix7 extension add WixToolset.Util.wixext/7.0.1
 ./Repro.ps1
 ```
+
+To use a specific WiX executable, pass `-Wix C:\path\to\wix.exe`.
 
 The script builds versions 1.0.0 and 2.0.0 from the same `Package.wxs`. It
 installs 1.0.0, reads its recovery settings with `sc.exe qfailure`, and starts
