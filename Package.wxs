@@ -1,0 +1,30 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Package Name="WiX Recovery Rollback Repro" Manufacturer="Test"
+           Version="$(Version)" ProductCode="$(ProductCode)"
+           UpgradeCode="D4A92B90-9F35-4BE9-B016-040E2C26F002" Scope="perMachine">
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version is installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="WiX Recovery Rollback Repro">
+        <Component Id="ServiceComponent" Guid="983AB59A-33FD-4C21-B570-17AF5C93AE9F">
+          <!-- Placeholder executable. This test never starts the service. -->
+          <File Source="$(PlaceholderExe)" Name="Placeholder.exe" KeyPath="yes" />
+          <ServiceInstall Name="WixRecoveryRollbackRepro" Type="ownProcess"
+                          Start="demand" ErrorControl="normal">
+            <util:ServiceConfig FirstFailureActionType="restart"
+                                SecondFailureActionType="restart"
+                                ThirdFailureActionType="restart"
+                                ResetPeriodInDays="1" RestartServiceDelayInSeconds="5" />
+          </ServiceInstall>
+          <ServiceControl Name="WixRecoveryRollbackRepro" Remove="uninstall" Wait="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Main">
+      <ComponentRef Id="ServiceComponent" />
+    </Feature>
+    <util:FailWhenDeferred />
+  </Package>
+</Wix>
